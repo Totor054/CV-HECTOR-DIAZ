@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="light" data-lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -13,7 +13,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,620;1,9..144,520&family=Outfit:wght@340;420;520;640&display=swap" rel="stylesheet" />
   <style>
-    :root {
+    :root,
+    html[data-theme="light"] {
       --paper: #e8e0d2;
       --paper-2: #f6f1e7;
       --ink: #1b1714;
@@ -25,6 +26,36 @@
       --clay: #8d3f22;
       --gold: #a6843d;
       --shadow: 0 24px 60px rgba(40, 28, 16, 0.08);
+      --metric-bg: #efe7d8;
+      --chip-bg: #fffdf8;
+      --card-bg: #fffdf8;
+      --toolbar-bg: rgba(246, 241, 231, 0.92);
+      --toolbar-border: rgba(27, 23, 20, 0.12);
+      --toolbar-ink: #1b1714;
+      --btn-active: #1e4f48;
+      color-scheme: light;
+    }
+
+    html[data-theme="dark"] {
+      --paper: #12110e;
+      --paper-2: #1c1915;
+      --ink: #f6f1e7;
+      --ink-soft: #e4d9c8;
+      --muted: #b5a898;
+      --line: rgba(246, 241, 231, 0.14);
+      --pine: #8fd0c6;
+      --pine-deep: #c9efe8;
+      --clay: #e7a07a;
+      --gold: #d4b36a;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      --metric-bg: #26221c;
+      --chip-bg: #26221c;
+      --card-bg: #241f1a;
+      --toolbar-bg: rgba(18, 17, 14, 0.94);
+      --toolbar-border: rgba(246, 241, 231, 0.14);
+      --toolbar-ink: #f6f1e7;
+      --btn-active: #1e4f48;
+      color-scheme: dark;
     }
 
     * { box-sizing: border-box; }
@@ -52,13 +83,70 @@
       mix-blend-mode: multiply;
     }
 
+    html[data-theme="dark"] body::before {
+      opacity: 0.18;
+      mix-blend-mode: overlay;
+    }
+
+    .toolbar {
+      position: fixed;
+      top: 16px;
+      right: max(18px, calc((100% - min(1080px, calc(100% - 8vw))) / 2 + 18px));
+      z-index: 40;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      color: var(--muted);
+      opacity: 1;
+      transition: opacity 0.35s ease;
+    }
+    .toolbar-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 4px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--paper-2) 82%, transparent);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 10px 28px rgba(20, 16, 12, 0.12);
+    }
+    .toolbar button {
+      appearance: none;
+      border: 0;
+      margin: 0;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      font: 520 11px/1 "Outfit", sans-serif;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .toolbar button:hover { color: var(--ink); }
+    .toolbar button[aria-pressed="true"] {
+      background: var(--btn-active);
+      color: #fff;
+      box-shadow: none;
+    }
+    .toolbar button:focus-visible {
+      outline: 2px solid var(--clay);
+      outline-offset: 2px;
+    }
+
     a { color: var(--pine-deep); text-underline-offset: 3px; }
     a:hover { color: var(--clay); }
     a:focus-visible { outline: 2px solid var(--clay); outline-offset: 3px; }
 
     .sheet {
       width: min(1080px, calc(100% - 8vw));
-      margin: 28px auto 64px;
+      margin: 72px auto 64px;
       background: var(--paper-2);
       border: 1px solid var(--line);
       box-shadow: var(--shadow);
@@ -166,7 +254,7 @@
       margin-top: 18px;
     }
     .metric {
-      background: #efe7d8;
+      background: var(--metric-bg);
       padding: 14px 14px 12px;
       border-top: 2px solid var(--pine);
     }
@@ -188,12 +276,12 @@
       padding: 6px 10px;
       border-radius: 999px;
       font-size: 13.5px;
-      background: #fffdf8;
+      background: var(--chip-bg);
     }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .card {
-      background: #fffdf8;
+      background: var(--card-bg);
       border: 1px solid var(--line);
       padding: 16px 16px 14px;
     }
@@ -236,6 +324,7 @@
     }
     .brand-row .ues { height: 86px; }
     .brand-row .sgi { height: 58px; }
+    .brand-row .ceat { height: 52px; }
     .brand-meta {
       display: flex;
       justify-content: space-between;
@@ -253,10 +342,13 @@
       .brand-row img { height: 48px; }
       .brand-row .ues { height: 68px; }
       .brand-row .sgi { height: 46px; }
+      .brand-row .ceat { height: 40px; }
       h1 { font-size: 40px; }
+      .toolbar { top: 10px; right: 12px; left: auto; flex-wrap: wrap; justify-content: flex-end; max-width: calc(100% - 24px); }
     }
 
     @media print {
+      .toolbar { display: none !important; }
       html, body {
         background: #f6f1e7 !important;
         margin: 0 !important;
@@ -284,80 +376,91 @@
   </style>
 </head>
 <body>
+  <div class="toolbar" role="region" aria-label="Controles del currículum" data-i18n-aria="toolbarAria">
+    <div class="toolbar-group" role="group" aria-label="Idioma" data-i18n-aria="langGroupAria">
+      <button type="button" id="btn-es" aria-pressed="true">ES</button>
+      <button type="button" id="btn-en" aria-pressed="false">EN</button>
+    </div>
+    <div class="toolbar-group" role="group" aria-label="Tema" data-i18n-aria="themeGroupAria">
+      <button type="button" id="btn-light" aria-pressed="true" data-i18n="themeLight">Claro</button>
+      <button type="button" id="btn-dark" aria-pressed="false" data-i18n="themeDark">Oscuro</button>
+    </div>
+  </div>
+
   <main class="sheet">
     <header class="mast">
       <div>
-        <p class="kicker">Desarrollador full stack · Honduras</p>
+        <p class="kicker" data-i18n="kicker">Desarrollador full stack · Honduras</p>
         <h1>Héctor Luis <em>Díaz</em> Padilla</h1>
-        <p class="role">Construyo sistemas web institucionales de punta a punta: interfaz, API, datos, seguridad y el momento en que el sistema sale a producción y la gente lo usa.</p>
+        <p class="role" data-i18n="role">Desarrollo software de punta a punta: interfaz, API, datos y el momento en que el producto sale a producción y la gente lo usa.</p>
       </div>
       <div class="contacts">
-        <div><span>Teléfono</span><a href="tel:+50431748220">+504 3174-8220</a></div>
-        <div><span>Correo</span><a href="mailto:diazhector054@gmail.com">diazhector054@gmail.com</a></div>
-        <div><span>Correo institucional</span><a href="mailto:hldiazp@unah.hn">hldiazp@unah.hn</a></div>
+        <div><span data-i18n="phone">Teléfono</span><a href="tel:+50431748220">+504 3174-8220</a></div>
+        <div><span data-i18n="email">Correo</span><a href="mailto:diazhector054@gmail.com">diazhector054@gmail.com</a></div>
+        <div><span data-i18n="emailInst">Correo institucional</span><a href="mailto:hldiazp@unah.hn">hldiazp@unah.hn</a></div>
         <div><span>LinkedIn</span><a href="https://www.linkedin.com/in/hector-luis-diaz-padilla-4a7625164">linkedin.com/in/hector-luis-diaz-padilla</a></div>
         <div><span>GitHub</span><a href="https://github.com/Totor054">github.com/Totor054</a></div>
         <div><span>GitLab</span><a href="https://gitlab.com/Totor054">gitlab.com/Totor054</a></div>
-        <div><span>Sistema</span><a href="https://sgi.unah.edu.hn">sgi.unah.edu.hn</a></div>
-        <div><span>Formación</span>UNAH · 4.º año (desde 2020)</div>
+        <div><span data-i18n="system">Sistema</span><a href="https://sgi.unah.edu.hn">sgi.unah.edu.hn</a></div>
+        <div><span data-i18n="eduLabel">Formación</span><span data-i18n="eduInline">UNAH · desde 2020</span></div>
       </div>
     </header>
 
     <div class="profile">
       <div>
         <p class="idx">01</p>
-        <h2>Perfil</h2>
+        <h2 data-i18n="profileTitle">Perfil</h2>
       </div>
-      <p class="lead">Desarrollador full stack y estudiante universitario de cuarto año en la Universidad Nacional Autónoma de Honduras (desde 2020). Desde el <strong>12 de febrero de 2025</strong> integro el equipo de desarrollo del Sistema de Gestión de la Investigación (SGI) de la Dirección de Investigación Científica, Humanística y Tecnológica (DICIHT): evolución de módulos, calidad de flujos, soporte a operación y estabilización de la versión en producción en <a href="https://sgi.unah.edu.hn">sgi.unah.edu.hn</a>. Trabajo con Angular 18, TypeScript, Node.js, Express y Microsoft SQL Server. Uso <strong>GitHub</strong> y <strong>GitLab</strong> en el día a día (ramas, merge requests / pull requests y entrega colaborativa). Además aplico <strong>Python</strong> para análisis de datos y trabajo con <strong>redes neuronales</strong> orientadas a asistentes virtuales. He participado en proyectos de software colaborativos públicos, con trabajo en equipo multidisciplinario.</p>
+      <p class="lead" data-i18n-html="profileLead">Desarrollador full stack y estudiante de Ingeniería en Sistemas Computacionales en la Universidad Nacional Autónoma de Honduras (desde 2020). Desde el <strong>12 de febrero de 2025</strong> integro el equipo de desarrollo del Sistema de Gestión de la Investigación (SGI) de la Dirección de Investigación Científica, Humanística y Tecnológica (DICIHT): evolución de módulos, calidad de flujos, soporte a operación y estabilización de la versión en producción en <a href="https://sgi.unah.edu.hn">sgi.unah.edu.hn</a>. Trabajo con Angular 18, TypeScript, Node.js, Express y Microsoft SQL Server. Uso <strong>GitHub</strong> y <strong>GitLab</strong> en el día a día (ramas, merge requests / pull requests y entrega colaborativa). Además aplico <strong>Python</strong> para análisis de datos y trabajo con <strong>redes neuronales</strong> orientadas a asistentes virtuales. He participado en proyectos de software colaborativos públicos, con trabajo en equipo multidisciplinario.</p>
     </div>
 
     <section>
       <div class="sec-head">
         <div>
-          <p class="idx">02 · Experiencia</p>
+          <p class="idx" data-i18n="expIdx">02 · Experiencia</p>
           <h2>DICIHT, UNAH</h2>
         </div>
-        <p>12 de febrero de 2025 – actualidad</p>
+        <p data-i18n="expDates">12 de febrero de 2025 – 25 de noviembre de 2026</p>
       </div>
       <div class="job">
-        <p class="when"><strong>Desarrollador full stack</strong>Dirección de Investigación Científica, Humanística y Tecnológica<br>Universidad Nacional Autónoma de Honduras</p>
+        <p class="when"><strong data-i18n="expRole">Desarrollador full stack</strong><span data-i18n="expOrg">Dirección de Investigación Científica, Humanística y Tecnológica</span><br><span data-i18n="expUni">Universidad Nacional Autónoma de Honduras</span></p>
         <div>
-          <h3>Sistema de Gestión de la Investigación (SGI)</h3>
-          <p class="org">Integrante del equipo de desarrollo del SGI — plataforma institucional tipo CRIS en producción nacional.</p>
+          <h3 data-i18n="jobTitle">Sistema de Gestión de la Investigación (SGI)</h3>
+          <p class="org" data-i18n="orgLine">Integrante del equipo de desarrollo del SGI — plataforma institucional tipo CRIS en producción nacional.</p>
           <ul class="clean">
-            <li>Desarrollo frontend y backend del SGI (línea SGI-V1.0.0): interfaces en <strong>Angular 18.2</strong> y <strong>TypeScript 5.5</strong>, APIs REST en <strong>Node.js</strong> con <strong>Express 4.21</strong>, y persistencia en <strong>Microsoft SQL Server</strong> mediante el controlador <strong>mssql 11</strong> y procedimientos almacenados.</li>
-            <li>Participación en la evolución de módulos institucionales de investigación: formularios, validaciones, dashboards, convocatorias, publicaciones y recorridos operativos del investigador y del gestor.</li>
-            <li>Trabajo sobre un sistema ya en uso: corrección de incidencias, mejora continua de flujos críticos (carga, vacío, error, roles y sesiones) y coherencia entre interfaz y API.</li>
-            <li>Apoyo en componentes de seguridad y operación: autenticación con <strong>JWT 9</strong>, acceso institucional con <strong>Azure AD (MSAL Angular 6 / MSAL Browser 5)</strong>, hash de contraseñas con <strong>bcrypt 6</strong>, control de sesiones y validación de entradas y archivos.</li>
-            <li>Integraciones de soporte al producto: correo con <strong>Nodemailer 9</strong>, notificaciones con <strong>Firebase Admin 12</strong>, generación y manejo de documentos (PDF/Excel) y resguardo de archivos en entornos separados de desarrollo, pruebas y producción.</li>
-            <li>Colaboración con control de versiones en <strong>GitLab</strong> y <strong>GitHub</strong>: ramas, revisiones, merge/pull requests y entrega alineada a la arquitectura del monorepo institucional.</li>
+            <li data-i18n-html="exp1">Desarrollo frontend y backend del SGI (línea SGI-V1.0.0): interfaces en <strong>Angular 18.2</strong> y <strong>TypeScript 5.5</strong>, APIs REST en <strong>Node.js</strong> con <strong>Express 4.21</strong>, y persistencia en <strong>Microsoft SQL Server</strong> mediante el controlador <strong>mssql 11</strong> y procedimientos almacenados.</li>
+            <li data-i18n="exp2">Participación en la evolución de módulos institucionales de investigación: formularios, validaciones, dashboards, convocatorias, publicaciones y recorridos operativos del investigador y del gestor.</li>
+            <li data-i18n="exp3">Trabajo sobre un sistema ya en uso: corrección de incidencias, mejora continua de flujos críticos (carga, vacío, error, roles y sesiones) y coherencia entre interfaz y API.</li>
+            <li data-i18n-html="exp4">Apoyo en componentes de seguridad y operación: autenticación con <strong>JWT 9</strong>, acceso institucional con <strong>Azure AD (MSAL Angular 6 / MSAL Browser 5)</strong>, hash de contraseñas con <strong>bcrypt 6</strong>, control de sesiones y validación de entradas y archivos.</li>
+            <li data-i18n-html="exp5">Integraciones de soporte al producto: correo con <strong>Nodemailer 9</strong>, notificaciones con <strong>Firebase Admin 12</strong>, generación y manejo de documentos (PDF/Excel) y resguardo de archivos en entornos separados de desarrollo, pruebas y producción.</li>
+            <li data-i18n-html="exp6">Colaboración con control de versiones en <strong>GitLab</strong> y <strong>GitHub</strong>: ramas, revisiones, merge/pull requests y entrega alineada a la arquitectura del monorepo institucional.</li>
           </ul>
         </div>
       </div>
 
       <div class="metrics" style="margin-top:22px">
-        <div class="metric"><b>1,637</b><span>Investigadores registrados</span></div>
-        <div class="metric"><b>1,228</b><span>Proyectos en la plataforma</span></div>
-        <div class="metric"><b>1,146</b><span>Usuarios activos</span></div>
-        <div class="metric"><b>113</b><span>Certificados con validación QR</span></div>
+        <div class="metric"><b>1,637</b><span data-i18n="m1">Investigadores registrados</span></div>
+        <div class="metric"><b>1,228</b><span data-i18n="m2">Proyectos en la plataforma</span></div>
+        <div class="metric"><b>1,146</b><span data-i18n="m3">Usuarios activos</span></div>
+        <div class="metric"><b>113</b><span data-i18n="m4">Certificados con validación QR</span></div>
       </div>
-      <p class="note">Indicadores institucionales del SGI presentados en COMPDES 2026. El sistema redujo tiempos de registro, revisión, constancias y reportes: varios procesos pasaron de semanas a unos días, y la verificación de certificados quedó inmediata. La cobertura descrita incluye facultades, campus, institutos, observatorios y grupos de investigación.</p>
+      <p class="note" data-i18n="note">Indicadores institucionales del SGI presentados en COMPDES 2026. El sistema redujo tiempos de registro, revisión, constancias y reportes: varios procesos pasaron de semanas a unos días, y la verificación de certificados quedó inmediata. La cobertura descrita incluye facultades, campus, institutos, observatorios y grupos de investigación.</p>
 
-      <div class="chips" aria-label="Módulos del SGI">
-        <span class="chip">Censo de investigadores</span>
-        <span class="chip">Perfil de autoservicio</span>
-        <span class="chip">Gestión de proyectos</span>
-        <span class="chip">Becas</span>
-        <span class="chip">Congresos y constancias</span>
-        <span class="chip">Validador QR</span>
-        <span class="chip">Producción científica</span>
-        <span class="chip">Catálogo digital</span>
-        <span class="chip">Portal público de CTI</span>
-        <span class="chip">Solicitudes y notificaciones</span>
-        <span class="chip">Archivos y repositorio</span>
-        <span class="chip">Soporte y mantenimiento</span>
+      <div class="chips" aria-label="Módulos del SGI" data-i18n-aria="chipsAria">
+        <span class="chip" data-i18n="chip1">Censo de investigadores</span>
+        <span class="chip" data-i18n="chip2">Perfil de autoservicio</span>
+        <span class="chip" data-i18n="chip3">Gestión de proyectos</span>
+        <span class="chip" data-i18n="chip4">Becas</span>
+        <span class="chip" data-i18n="chip5">Congresos y constancias</span>
+        <span class="chip" data-i18n="chip6">Validador QR</span>
+        <span class="chip" data-i18n="chip7">Producción científica</span>
+        <span class="chip" data-i18n="chip8">Catálogo digital</span>
+        <span class="chip" data-i18n="chip9">Portal público de CTI</span>
+        <span class="chip" data-i18n="chip10">Solicitudes y notificaciones</span>
+        <span class="chip" data-i18n="chip11">Archivos y repositorio</span>
+        <span class="chip" data-i18n="chip12">Soporte y mantenimiento</span>
       </div>
-      <div class="chips" aria-label="Tecnologías principales" style="margin-top:10px">
+      <div class="chips" aria-label="Tecnologías principales" data-i18n-aria="techAria" style="margin-top:10px">
         <span class="chip">Angular 18.2</span>
         <span class="chip">TypeScript 5.5 / 5.8</span>
         <span class="chip">React 19 / 18.2</span>
@@ -373,33 +476,33 @@
     <section>
       <div class="sec-head">
         <div>
-          <p class="idx">03 · Proyectos colaborativos</p>
-          <h2>Desarrollo en equipo</h2>
+          <p class="idx" data-i18n="collabIdx">03 · Proyectos colaborativos</p>
+          <h2 data-i18n="collabTitle">Desarrollo en equipo</h2>
         </div>
-        <p>Participación general · enlaces públicos</p>
+        <p data-i18n="collabNote">Participación general · enlaces públicos</p>
       </div>
       <div class="grid-2">
         <article class="card">
           <h3>Movu</h3>
-          <p class="note" style="margin:0 0 8px">13 de marzo de 2025 – 24 de abril de 2025</p>
-          <p>Plataforma colaborativa de movilidad desarrollada en equipo. Participación en flujos de registro y autenticación, recuperación de acceso por correo y módulos de consulta de viajes y calificaciones. Stack del proyecto: <strong>Next.js 15.2</strong>, <strong>React 19</strong>, <strong>TypeScript 5.8</strong>, <strong>Clerk 6.14</strong> y <strong>Nodemailer 6.10</strong>.</p>
+          <p class="note" style="margin:0 0 8px" data-i18n="movuDates">13 de marzo de 2025 – 24 de abril de 2025</p>
+          <p data-i18n-html="movuText">Plataforma colaborativa de movilidad desarrollada en equipo. Participación en flujos de registro y autenticación, recuperación de acceso por correo y módulos de consulta de viajes y calificaciones. Stack del proyecto: <strong>Next.js 15.2</strong>, <strong>React 19</strong>, <strong>TypeScript 5.8</strong>, <strong>Clerk 6.14</strong> y <strong>Nodemailer 6.10</strong>.</p>
           <p style="margin-top:10px"><a href="https://github.com/AlbertoRG153/movu">github.com/AlbertoRG153/movu</a> · <a href="https://movu.vercel.app">movu.vercel.app</a></p>
         </article>
         <article class="card">
-          <h3>Ingeniería del Software · Frontend</h3>
-          <p class="note" style="margin:0 0 8px">27 de junio de 2024 – 21 de agosto de 2024</p>
-          <p>Sistema académico colaborativo orientado a la gestión departamental. Participación en módulos de interfaz para jefatura de departamento, formularios, filtros y validaciones de flujos académicos. Stack del proyecto: <strong>React 18.2</strong>, <strong>Vite 5.2</strong> y <strong>React Router 6.24</strong>.</p>
-          <p style="margin-top:10px"><a href="https://github.com/FranciscoBaltodano/Proyecto_Ingenieria_Del_Software_Frontend">Ver repositorio en GitHub</a></p>
+          <h3 data-i18n="isTitle">Ingeniería del Software · Frontend</h3>
+          <p class="note" style="margin:0 0 8px" data-i18n="isDates">27 de junio de 2024 – 21 de agosto de 2024</p>
+          <p data-i18n-html="isText">Sistema académico colaborativo orientado a la gestión departamental. Participación en módulos de interfaz para jefatura de departamento, formularios, filtros y validaciones de flujos académicos. Stack del proyecto: <strong>React 18.2</strong>, <strong>Vite 5.2</strong> y <strong>React Router 6.24</strong>.</p>
+          <p style="margin-top:10px"><a href="https://github.com/FranciscoBaltodano/Proyecto_Ingenieria_Del_Software_Frontend" data-i18n="isLink">Ver repositorio en GitHub</a></p>
         </article>
         <article class="card">
           <h3>MacizoEats</h3>
-          <p class="note" style="margin:0 0 8px">16 de julio de 2022 – 18 de agosto de 2022</p>
-          <p>Proyecto colaborativo de aplicación web. Participación en la interfaz de acceso y en la integración de cambios al tronco del repositorio. Stack del proyecto: <strong>HTML</strong>, <strong>CSS</strong>, <strong>JavaScript</strong> y <strong>Express 4.16</strong>.</p>
+          <p class="note" style="margin:0 0 8px" data-i18n="macDates">16 de julio de 2022 – 18 de agosto de 2022</p>
+          <p data-i18n-html="macText">Proyecto colaborativo de aplicación web. Participación en la interfaz de acceso y en la integración de cambios al tronco del repositorio. Stack del proyecto: <strong>HTML</strong>, <strong>CSS</strong>, <strong>JavaScript</strong> y <strong>Express 4.16</strong>.</p>
           <p style="margin-top:10px"><a href="https://github.com/andres15mol/MacizoEats">github.com/andres15mol/MacizoEats</a></p>
         </article>
         <article class="card">
-          <h3>Forma de trabajo</h3>
-          <p>En todos los casos el trabajo fue colaborativo: se entiende el proceso antes de implementar, se respeta la arquitectura del repositorio, se prueba el flujo completo y se entrega el cambio en un estado mantenible para el resto del equipo.</p>
+          <h3 data-i18n="workTitle">Forma de trabajo</h3>
+          <p data-i18n="workText">En todos los casos el trabajo fue colaborativo: se entiende el proceso antes de implementar, se respeta la arquitectura del repositorio, se prueba el flujo completo y se entrega el cambio en un estado mantenible para el resto del equipo.</p>
         </article>
       </div>
     </section>
@@ -407,28 +510,32 @@
     <section>
       <div class="sec-head">
         <div>
-          <p class="idx">04 · Divulgación</p>
-          <h2>Congreso y producto institucional</h2>
+          <p class="idx" data-i18n="divIdx">04 · Divulgación</p>
+          <h2 data-i18n="divTitle">Congresos y producto institucional</h2>
         </div>
       </div>
       <div class="grid-2">
         <article class="card">
-          <h3>COMPDES 2026 · El Salvador</h3>
-          <p>El SGI-UNAH fue presentado en el XIX Congreso Iberoamericano de Computación para el Desarrollo, Universidad de El Salvador, San Salvador, del 22 al 24 de julio de 2026. Como desarrollador del sistema en producción desde febrero de 2025, formo parte del equipo técnico cuyo trabajo sustentó esa ponencia sobre arquitectura, operación e impacto institucional.</p>
+          <h3 data-i18n="compdesTitle">COMPDES 2026 · El Salvador</h3>
+          <p data-i18n="compdesText">El SGI-UNAH fue presentado en el XIX Congreso Iberoamericano de Computación para el Desarrollo, Universidad de El Salvador, San Salvador, del 22 al 24 de julio de 2026. Como desarrollador del sistema en producción desde febrero de 2025, formo parte del equipo técnico cuyo trabajo sustentó esa ponencia sobre arquitectura, operación e impacto institucional.</p>
         </article>
         <article class="card">
-          <h3>Sistema en producción</h3>
-          <p>Plataforma oficial de gestión de la investigación de la UNAH, con cobertura en facultades, campus e instancias de investigación. Acceso público: <a href="https://sgi.unah.edu.hn">sgi.unah.edu.hn</a>.</p>
+          <h3 data-i18n="ceatTitle">CEAT 2026 · UNAH</h3>
+          <p data-i18n="ceatText">El SGI-UNAH participó en el Congreso Internacional de Economía, Administración y Tecnología (CEAT-2026), Facultad de Ciencias Económicas, Administrativas y Contables de la UNAH. La ponencia fue «Sistema de Gestión de la Investigación de la UNAH - Transformación digital con un enfoque de Ciencia Abierta». Como desarrollador del sistema en producción desde febrero de 2025, formo parte del equipo técnico cuyo trabajo sustentó esa presentación.</p>
         </article>
         <article class="card">
-          <h3>Presentación COMPDES 2026</h3>
-          <p>Material de la ponencia del SGI-UNAH disponible en línea para consulta técnica y académica.</p>
-          <p style="margin-top:10px"><a href="https://leonel59.github.io/presentacion-compdes-2026/">Ver presentación interactiva</a></p>
+          <h3 data-i18n="prodTitle">Sistema en producción</h3>
+          <p data-i18n-html="prodText">Plataforma oficial de gestión de la investigación de la UNAH, con cobertura en facultades, campus e instancias de investigación. Acceso público: <a href="https://sgi.unah.edu.hn">sgi.unah.edu.hn</a>.</p>
         </article>
         <article class="card">
-          <h3>Portal de investigación</h3>
-          <p>Cara pública de la investigación institucional: temas, proyectos y aporte a los Objetivos de Desarrollo Sostenible.</p>
-          <p style="margin-top:10px"><a href="https://leonel59.github.io/PortalInvestigaci-nSGI/">Portal de investigación UNAH</a></p>
+          <h3 data-i18n="presTitle">Presentación COMPDES 2026</h3>
+          <p data-i18n="presText">Material de la ponencia del SGI-UNAH disponible en línea para consulta técnica y académica.</p>
+          <p style="margin-top:10px"><a href="https://leonel59.github.io/presentacion-compdes-2026/" data-i18n="presLink">Ver presentación interactiva</a></p>
+        </article>
+        <article class="card">
+          <h3 data-i18n="portalTitle">Portal de investigación</h3>
+          <p data-i18n="portalText">Cara pública de la investigación institucional: temas, proyectos y aporte a los Objetivos de Desarrollo Sostenible.</p>
+          <p style="margin-top:10px"><a href="https://leonel59.github.io/PortalInvestigaci-nSGI/" data-i18n="portalLink">Portal de investigación UNAH</a></p>
         </article>
       </div>
     </section>
@@ -436,43 +543,43 @@
     <section>
       <div class="sec-head">
         <div>
-          <p class="idx">05 · Herramientas</p>
-          <h2>Stack tecnológico</h2>
+          <p class="idx" data-i18n="stackIdx">05 · Herramientas</p>
+          <h2 data-i18n="stackTitle">Stack tecnológico</h2>
         </div>
-        <p>Tecnologías y versiones que utilizo</p>
+        <p data-i18n="stackNote">Tecnologías y versiones que utilizo</p>
       </div>
       <div class="stack">
         <article>
-          <h3>Lenguajes</h3>
-          <p>TypeScript 5.5–5.8, JavaScript (ES moderno), Python, SQL (T-SQL), HTML5 y CSS3.</p>
+          <h3 data-i18n="s1Title">Lenguajes</h3>
+          <p data-i18n="s1Text">TypeScript 5.5–5.8, JavaScript (ES moderno), Python, SQL (T-SQL), HTML5 y CSS3.</p>
         </article>
         <article>
-          <h3>Frontend</h3>
-          <p>Angular 18.2, Angular Material 18.2, PrimeNG 17.18, RxJS 7.8, Chart.js 4.5, Capacitor 6.1, MSAL Angular 6.0, Next.js 15.2, React 19 / React 18.2, Vite 5.2, React Router 6.24.</p>
+          <h3 data-i18n="s2Title">Frontend</h3>
+          <p data-i18n="s2Text">Angular 18.2, Angular Material 18.2, PrimeNG 17.18, RxJS 7.8, Chart.js 4.5, Capacitor 6.1, MSAL Angular 6.0, Next.js 15.2, React 19 / React 18.2, Vite 5.2, React Router 6.24.</p>
         </article>
         <article>
-          <h3>Backend</h3>
-          <p>Node.js, Express 4.21 / 4.16, JWT 9.0, bcrypt 6.0, express-validator, express-rate-limit 7.4, Nodemailer 9.1 / 6.10, Multer 1.4, Firebase Admin 12.7, Clerk 6.14.</p>
+          <h3 data-i18n="s3Title">Backend</h3>
+          <p data-i18n="s3Text">Node.js, Express 4.21 / 4.16, JWT 9.0, bcrypt 6.0, express-validator, express-rate-limit 7.4, Nodemailer 9.1 / 6.10, Multer 1.4, Firebase Admin 12.7, Clerk 6.14.</p>
         </article>
         <article>
-          <h3>Datos y análisis</h3>
-          <p>Microsoft SQL Server con mssql 11.0, procedimientos almacenados, modelado relacional. Python para análisis de datos, procesamiento de información y apoyo a decisiones.</p>
+          <h3 data-i18n="s4Title">Datos y análisis</h3>
+          <p data-i18n="s4Text">Microsoft SQL Server con mssql 11.0, procedimientos almacenados, modelado relacional. Python para análisis de datos, procesamiento de información y apoyo a decisiones.</p>
         </article>
         <article>
-          <h3>IA y asistentes</h3>
-          <p>Trabajo con redes neuronales y asistentes virtuales: diseño de flujos conversacionales, integración con APIs y apoyo a automatización de atención o consulta.</p>
+          <h3 data-i18n="s5Title">IA y asistentes</h3>
+          <p data-i18n="s5Text">Trabajo con redes neuronales y asistentes virtuales: diseño de flujos conversacionales, integración con APIs y apoyo a automatización de atención o consulta.</p>
         </article>
         <article>
-          <h3>Nube e identidad</h3>
-          <p>Azure AD (MSAL Browser 5.18 / MSAL Angular 6.0), Firebase / web push, almacenamiento de archivos y separación de entornos.</p>
+          <h3 data-i18n="s6Title">Nube e identidad</h3>
+          <p data-i18n="s6Text">Azure AD (MSAL Browser 5.18 / MSAL Angular 6.0), Firebase / web push, almacenamiento de archivos y separación de entornos.</p>
         </article>
         <article>
-          <h3>Entrega</h3>
-          <p>Git con <strong>GitHub</strong> y <strong>GitLab</strong> (ramas, pull/merge requests, revisiones). Trabajo colaborativo e integración al tronco del proyecto en ambos entornos.</p>
+          <h3 data-i18n="s7Title">Entrega</h3>
+          <p data-i18n-html="s7Text">Git con <strong>GitHub</strong> y <strong>GitLab</strong> (ramas, pull/merge requests, revisiones). Trabajo colaborativo e integración al tronco del proyecto en ambos entornos.</p>
         </article>
         <article>
-          <h3>Producto</h3>
-          <p>Evolución de módulos existentes, usabilidad, documentación operativa y mantenimiento posterior al despliegue.</p>
+          <h3 data-i18n="s8Title">Producto</h3>
+          <p data-i18n="s8Text">Evolución de módulos existentes, usabilidad, documentación operativa y mantenimiento posterior al despliegue.</p>
         </article>
       </div>
     </section>
@@ -480,17 +587,16 @@
     <section>
       <div class="sec-head">
         <div>
-          <p class="idx">06 · Formación</p>
-          <h2>Estudios</h2>
+          <p class="idx" data-i18n="eduIdx">06 · Formación</p>
+          <h2 data-i18n="eduTitle">Estudios</h2>
         </div>
       </div>
       <div class="job">
-        <p class="when"><strong>Estudiante universitario</strong>2020 – actualidad<br>4.º año</p>
+        <p class="when"><strong data-i18n="eduDegree">Ingeniería en Sistemas Computacionales</strong><span data-i18n="eduDates">2020 – actualidad</span></p>
         <div>
-          <h3>Universidad Nacional Autónoma de Honduras</h3>
-          <p class="org">Formación de pregrado en curso, aplicada en la práctica profesional dentro de la DICIHT desde el 12 de febrero de 2025.</p>
-          <p>La práctica se concentra en desarrollo de software institucional: del módulo a la operación en producción, con usuarios reales de la universidad.</p>
-          <p class="note">Completar en la versión Word el nombre exacto de la carrera, si se requiere para trámites formales.</p>
+          <h3 data-i18n="eduUni">Universidad Nacional Autónoma de Honduras</h3>
+          <p class="org" data-i18n="eduOrg">Pasantía profesional en la DICIHT, del 12 de febrero de 2025 al 25 de noviembre de 2026.</p>
+          <p data-i18n="eduText">Desarrollo de software institucional: del módulo a la operación en producción, con usuarios reales de la universidad.</p>
         </div>
       </div>
     </section>
@@ -498,37 +604,39 @@
     <section>
       <div class="sec-head">
         <div>
-          <p class="idx">07 · Evidencias</p>
-          <h2>Enlaces públicos</h2>
+          <p class="idx" data-i18n="linksIdx">07 · Evidencias</p>
+          <h2 data-i18n="linksTitle">Enlaces públicos</h2>
         </div>
       </div>
       <div class="links">
-        <a href="https://sgi.unah.edu.hn">sgi.unah.edu.hn<small>Sistema en producción · SGI-UNAH</small></a>
+        <a href="https://sgi.unah.edu.hn">sgi.unah.edu.hn<small data-i18n="lSgi">Sistema en producción · SGI-UNAH</small></a>
         <a href="https://www.linkedin.com/in/hector-luis-diaz-padilla-4a7625164">LinkedIn<small>hector-luis-diaz-padilla-4a7625164</small></a>
-        <a href="https://github.com/Totor054">GitHub · Totor054<small>Perfil y colaboraciones</small></a>
-        <a href="https://gitlab.com/Totor054">GitLab · Totor054<small>Perfil de desarrollo</small></a>
-        <a href="https://totor054.github.io/Portafolio-Hector-Diaz/">Portafolio<small>Sitio personal · GitHub Pages</small></a>
-        <a href="https://leonel59.github.io/presentacion-compdes-2026/">Presentación COMPDES 2026<small>Ponencia del SGI-UNAH en El Salvador</small></a>
-        <a href="https://leonel59.github.io/PortalInvestigaci-nSGI/">Portal de investigación UNAH<small>Temas, proyectos y ODS</small></a>
-        <a href="https://github.com/AlbertoRG153/movu">Movu<small>Proyecto colaborativo · 13 mar 2025 – 24 abr 2025</small></a>
-        <a href="https://movu.vercel.app">movu.vercel.app<small>Demostración pública</small></a>
-        <a href="https://github.com/FranciscoBaltodano/Proyecto_Ingenieria_Del_Software_Frontend">IS Frontend<small>Proyecto colaborativo · 27 jun 2024 – 21 ago 2024</small></a>
-        <a href="https://github.com/andres15mol/MacizoEats">MacizoEats<small>Proyecto colaborativo · 16 jul 2022 – 18 ago 2022</small></a>
+        <a href="https://github.com/Totor054">GitHub · Totor054<small data-i18n="lGh">Perfil y colaboraciones</small></a>
+        <a href="https://gitlab.com/Totor054">GitLab · Totor054<small data-i18n="lGl">Perfil de desarrollo</small></a>
+        <a href="https://totor054.github.io/Portafolio-Hector-Diaz/"><span data-i18n="lPort">Portafolio</span><small data-i18n="lPortS">Sitio personal · GitHub Pages</small></a>
+        <a href="https://leonel59.github.io/presentacion-compdes-2026/"><span data-i18n="lComp">Presentación COMPDES 2026</span><small data-i18n="lCompS">Ponencia del SGI-UNAH en El Salvador</small></a>
+        <a href="https://leonel59.github.io/PortalInvestigaci-nSGI/"><span data-i18n="lPortal">Portal de investigación UNAH</span><small data-i18n="lPortalS">Temas, proyectos y ODS</small></a>
+        <a href="https://github.com/AlbertoRG153/movu">Movu<small data-i18n="lMovu">Proyecto colaborativo · 13 mar 2025 – 24 abr 2025</small></a>
+        <a href="https://movu.vercel.app">movu.vercel.app<small data-i18n="lMovuDemo">Demostración pública</small></a>
+        <a href="https://github.com/FranciscoBaltodano/Proyecto_Ingenieria_Del_Software_Frontend">IS Frontend<small data-i18n="lIs">Proyecto colaborativo · 27 jun 2024 – 21 ago 2024</small></a>
+        <a href="https://github.com/andres15mol/MacizoEats">MacizoEats<small data-i18n="lMac">Proyecto colaborativo · 16 jul 2022 – 18 ago 2022</small></a>
       </div>
     </section>
 
     <footer class="colophon">
       <div class="brand-row">
-        <img src="portada/unah.png" alt="Universidad Nacional Autónoma de Honduras" />
-        <img src="portada/diciht.png" alt="Vicerrectoría Académica y DICIHT" />
-        <img src="portada/ues.png" class="ues" alt="Universidad de El Salvador" />
-        <img src="portada/sgi.webp" class="sgi" alt="Sistema de Gestión de la Investigación" />
+        <img src="portada/unah.png" alt="Universidad Nacional Autónoma de Honduras" data-i18n-alt="altUnah" />
+        <img src="portada/diciht.png" alt="Vicerrectoría Académica y DICIHT" data-i18n-alt="altDiciht" />
+        <img src="portada/ues.png" class="ues" alt="Universidad de El Salvador" data-i18n-alt="altUes" />
+        <img src="portada/ceat.png" class="ceat" alt="CEAT · Congreso de Economía, Administración y Tecnología" data-i18n-alt="altCeat" />
+        <img src="portada/sgi.webp" class="sgi" alt="Sistema de Gestión de la Investigación" data-i18n-alt="altSgi" />
       </div>
       <div class="brand-meta">
         <span>Héctor Luis Díaz Padilla</span>
-        <span>Currículum para uso general · 2026</span>
+        <span data-i18n="footerMeta">Currículum para uso general · 2026</span>
       </div>
     </footer>
   </main>
+  <script src="cv-i18n.js"></script>
 </body>
 </html>

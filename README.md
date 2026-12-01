@@ -9,7 +9,7 @@ Currículum web profesional (HTML) + versión Word en este mismo repositorio.
 ## Fechas de proyectos
 | Proyecto | Inicio | Fin |
 |---|---|---|
-| SGI / DICIHT (ingreso) | 12 feb 2025 | actualidad |
+| SGI / DICIHT | 12 feb 2025 | 25 nov 2026 |
 | Movu | 13 mar 2025 | 24 abr 2025 |
 | IS Frontend | 27 jun 2024 | 21 ago 2024 |
 | MacizoEats | 16 jul 2022 | 18 ago 2022 |
